@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arnab Sau portfolio</title>
+<meta name="description" content="Portfolio of Arnab Sau, robotics and control engineering student in Germany: inspection robot, solar tracker, power monitoring and gesture robot.">
+<meta property="og:title" content="Arnab Sau, robotics and control engineer"><meta property="og:description" content="Portfolio of Arnab Sau, robotics and control engineering student in Germany: inspection robot, solar tracker, power monitoring and gesture robot.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23b3201a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23eceae4'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Anton";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/anton-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:700;font-style:italic;font-display:swap;src:url(fonts/playfair-display-latin-700-italic.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/space-grotesk-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/space-grotesk-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Mono";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/space-mono-latin-400-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--k:#0d0d0f;--p:#eceae4;--r:#b3201a;--hot:#ff4034}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;background:var(--k)}
+body{margin:0;background:var(--k);color:var(--p);font:17px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+section,header,footer{--fg:var(--p);--ac:var(--hot);--bg:var(--k);background:var(--bg);color:var(--fg);padding:22px max(16px,5vw,calc(50vw - 620px));position:relative}
+.paper{--bg:var(--p);--fg:var(--k);--ac:var(--r)}.red{--bg:var(--r);--fg:#fff;--ac:#fff}
+h1,h2,h3,p,ul,dl,dd{margin:0}p{max-width:60ch}a{color:inherit;text-underline-offset:4px}
+h1,h2,.a{font:400 1em/1.06 Anton,Impact,"Arial Narrow",sans-serif;text-transform:uppercase}
+h1 i,h2 i{display:block;font:italic 700 .72em/1.15 "Playfair Display",Georgia,serif;text-transform:none;color:var(--ac)}
+h2{font-size:clamp(44px,6.4vw,84px)}h3{font-size:20px;font-weight:600}
+.bar{display:flex;justify-content:space-between;gap:16px;font:13px/1.4 "Space Mono",monospace;padding-bottom:10px;border-bottom:2px solid}
+.end{margin-top:clamp(40px,6vw,80px);height:3px;background:color-mix(in srgb,var(--fg) 30%,transparent)}.end b{display:block;height:100%;background:var(--ac)}
+.in{padding-top:clamp(32px,5vw,68px)}
+button{font:600 16px "Space Grotesk",sans-serif;min-height:44px;padding:8px 16px;border:2px solid currentColor;border-radius:0;background:none;color:inherit;cursor:pointer}
+button:hover,button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ac);cursor:pointer}
+label,.row{display:flex;justify-content:space-between;gap:12px;font-weight:600}svg{display:block;width:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hero{background:linear-gradient(112deg,transparent 38%,#2b2b2e 52%,#1a1a1c 63%,transparent 72%),var(--k)}
+nav{display:flex;flex-wrap:wrap;gap:0 20px;justify-content:flex-end}@media(max-width:480px){.hero .bar>span{display:none}nav{gap:0 12px;justify-content:space-between;width:100%}}nav a{padding:11px 0;margin:-11px 0;text-decoration:none}nav a:hover{text-decoration:underline}
+.top{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 24px;padding-top:28px}
+h1{font-size:clamp(52px,7vw,92px)}h1 i{font-size:.62em;white-space:nowrap}.top p{margin-top:18px}
+#stage{overflow:visible}#stage.draw{touch-action:none;cursor:crosshair}
+.tune{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 36px;align-items:end;margin-top:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}.wide{grid-column:1/-1}#step{height:100px}
+.hero .end{margin-top:28px}
+@media(min-width:640px){.tune{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.top{grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:center}}
+</style>
+<header class="hero">
+<div class="bar"><span>Arnab Sau</span><nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#docs">Documents</a><a href="#contact">Contact</a></nav></div>
+<div class="top">
+<div><h1>Robotics engineer <i>specialising in</i> control</h1>
+<p>I study control engineering at THM in Friedberg, near Frankfurt. The arm signs my name through a simulated joint controller. Retune it and watch the handwriting change.</p></div>
+<svg id="stage" viewBox="0 0 1110 640" role="img" aria-label="Two-link robot arm writing the name Arnab with a pen">
+<rect x="20" y="604" width="1070" height="3" fill="#eceae4"/>
+<g id="guide" fill="none" stroke="#3a3a3e" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"></g>
+<g id="inkg" fill="none" stroke="#ff4034" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"></g>
+<path d="M664 604l28-56h136l28 56z" fill="#b3201a"/><path d="M790 548h38l28 56h-40z" fill="#7d1410"/>
+<g id="l1"><path d="M0-46L440-30V30L0 46z" fill="#eceae4"/><path d="M0 14L440 8V30L0 46z" fill="#bdbab3"/><path d="M90-22L350-15V3L90 5z" fill="#0d0d0f"/></g>
+<g id="l2"><path d="M0-32L440-17V17L0 32z" fill="#eceae4"/><path d="M0-9L440-5V-17L0-32z" fill="#bdbab3"/><circle r="42" fill="#b3201a"/><circle r="17" fill="#eceae4"/></g>
+<circle cx="760" cy="548" r="56" fill="#b3201a"/><circle cx="760" cy="548" r="23" fill="#eceae4"/>
+<g id="pen"><path d="M0 0L7-22 41-82 57-73 23-13z" fill="#ff4034"/><path d="M41-82l16 9 8-14-16-9z" fill="#eceae4"/><circle cx="34" cy="-60" r="24" fill="#b3201a"/><circle cx="34" cy="-60" r="9" fill="#eceae4"/></g>
+<g id="ret" fill="none" stroke="#eceae4" stroke-width="2"><circle r="44"/><path stroke="#ff4034" stroke-width="3" d="M-62 0H-30M30 0H62M0-62V-30M0 30V62"/></g>
+</svg></div>
+<div class="tune">
+<div><label for="wn">Natural frequency <output id="wnv"></output></label><input id="wn" type="range" min="5" max="60" step="1" value="45"></div>
+<div><label for="ze">Damping ratio <output id="zev"></output></label><input id="ze" type="range" min="0.05" max="1.5" step="0.05" value="0.9"></div>
+<div><div class="row"><span>Step response</span><span id="os"></span></div><svg id="step" role="img" aria-label="Step response of one joint at the current tuning"></svg></div>
+<div class="btns wide"><button data-t="45,.9">Well tuned</button><button data-t="17,.1">Underdamped</button><button data-t="6,1.3">Sluggish</button><button id="again">Write again</button><button id="take" aria-pressed="false">Draw with the arm</button></div>
+<p class="wide" id="msg" role="status"></p></div>
+<div class="end"></div></header>
+
+<main>
+<style>
+#projects{overflow:clip}#projects::before{content:"";position:absolute;width:min(40vw,360px);aspect-ratio:1;border-radius:50%;background:#e02d22;right:-6vw;top:-60px;clip-path:inset(60px 0 0 0)}
+#projects>*{position:relative}
+.list{list-style:none;padding:0;margin-top:clamp(28px,5vw,64px);border-top:2px solid}
+.list a{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 32px;align-items:center;padding:20px 0;border-bottom:2px solid;text-decoration:none}
+.list a:hover{background:var(--k);color:var(--p);box-shadow:-100vw 0 var(--k),100vw 0 var(--k)}
+.list .a{font-size:clamp(32px,4.6vw,56px)}
+@media(min-width:800px){.list a{grid-template-columns:6fr 5fr}}
+.p{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 56px}.p>div>*+*{margin-top:18px}
+.p .fig{align-self:end}.cap{font-size:15px;opacity:.85}.num{font-size:clamp(48px,6vw,76px);color:var(--ac);font-variant-numeric:tabular-nums}
+.num{text-transform:none}.nums{display:flex;flex-wrap:wrap;gap:12px 36px}.tools{font-weight:600}
+.frame{border:3px solid var(--fg);background:var(--k);color:var(--p);padding:14px}.frame svg{height:300px}
+@media(min-width:900px){.p{grid-template-columns:5fr 7fr}}
+</style>
+<section class="paper" id="projects"><div class="bar"><span>Projects</span></div><div class="in"><h2>Selected <i>projects</i></h2>
+<ul class="list">
+<li><a href="#crawler"><span class="a">Magnetic crawler</span><span>Robot that drives on steel surfaces to measure their thickness. 2024</span></a></li>
+<li><a href="#solar"><span class="a">Solar tracker</span><span>Panel that follows the sun, built with a team in Germany and France. 2026</span></a></li>
+<li><a href="#power"><span class="a">Power monitoring</span><span>Live power data from a THM laboratory, stored and shown on a dashboard. 2025/26</span></a></li>
+<li><a href="#gesture"><span class="a">Gesture robot</span><span>Four-wheel robot steered by hand gestures through a phone app. 2023</span></a></li>
+</ul></div><div class="end"></div></section>
+
+<style>
+.frame svg.v{height:auto}.pad{width:168px;height:168px;border:3px solid;border-radius:20px;position:relative;touch-action:none;cursor:grab;flex:none}
+.pad b{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:var(--ac)}
+.ctl{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:center}
+.flow{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}.flow li{padding:6px 12px;background:var(--fg);color:var(--bg);font-weight:600;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%);padding-right:22px}
+#crawler .frame{padding:0;overflow:hidden}#cr .ax{font:600 17px "Space Grotesk",sans-serif;fill:#a9abad}#cr .led{font:700 11.5px "Space Mono",monospace;fill:#ff3b2e}#cr .plate{font:400 15px Anton,Impact,sans-serif;fill:#fff;letter-spacing:.5px}
+#cr .pulse{stroke-dasharray:5 9;animation:pulse .7s linear infinite}@keyframes pulse{to{stroke-dashoffset:-14}}@media(max-width:600px){#cr .ax{font-size:25px}}
+.shots{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:clamp(36px,5vw,64px)}.shots figure{margin:0}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#1a1a1c}.shots figcaption{margin-top:10px;font-size:16px;line-height:1.45}
+@media(min-width:700px){.shots{grid-template-columns:repeat(6,minmax(0,1fr))}.shots figure{grid-column:span 2}.shots .big{grid-column:span 6}.shots .half{grid-column:span 3}}
+</style>
+<section id="crawler"><div class="bar"><span>Magnetic crawler, Jan to Jun 2024</span><span>Project 1 of 4</span></div><div class="in p"><div>
+<h2>Magnetic crawler <i>inspection on steel</i></h2>
+<p>Tanks, pipelines and ship hulls have to be checked where people can hardly reach. This robot holds on to metal by magnetic force and drives along the surface to measure the thickness.</p>
+<p>During my internship at Together Solutions I supported the development of the robot and the integration of its mechanical and electronic parts.</p>
+<p class="tools">Mechanical assembly, electronics integration, inspection robotics</p>
+<div><div class="a num" id="mm"></div>wall thickness under the robot</div></div>
+<div class="fig"><div class="frame"><svg class="v" id="cr" viewBox="0 0 640 430" role="img" aria-label="The crawler on a steel wall shown in section, corroded from below, with the measured thickness plotted underneath">
+<defs><linearGradient id="c-bg" x2="0" y2="1"><stop offset="0" stop-color="#25282b"/><stop offset="0.55" stop-color="#15171a"/><stop offset="1" stop-color="#0d0d0f"/></linearGradient><linearGradient id="c-top" x2="0" y2="1"><stop offset="0" stop-color="#24423a"/><stop offset="0.5" stop-color="#3f7a68"/><stop offset="1" stop-color="#5d9c87"/></linearGradient><linearGradient id="c-cut" x2="0" y2="1"><stop offset="0" stop-color="#dfe2e3"/><stop offset="0.25" stop-color="#aab0b3"/><stop offset="0.7" stop-color="#7f8589"/><stop offset="1" stop-color="#5c5149"/></linearGradient><linearGradient id="c-lid" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f7"/><stop offset="0.14" stop-color="#c3c8cc"/><stop offset="0.5" stop-color="#a3a9ae"/><stop offset="0.85" stop-color="#c9ced1"/><stop offset="1" stop-color="#7b8186"/></linearGradient><linearGradient id="c-lidt" x2="0" y2="1"><stop offset="0" stop-color="#aeb4b8"/><stop offset="1" stop-color="#eef1f2"/></linearGradient><linearGradient id="c-box" x2="0" y2="1"><stop offset="0" stop-color="#3a3d40"/><stop offset="0.12" stop-color="#1e2022"/><stop offset="1" stop-color="#0b0c0d"/></linearGradient><linearGradient id="c-cam" x2="0" y2="1"><stop offset="0" stop-color="#ffa53a"/><stop offset="1" stop-color="#d2610c"/></linearGradient><linearGradient id="c-serv" x2="0" y2="1"><stop offset="0" stop-color="#4a74e6"/><stop offset="1" stop-color="#16308f"/></linearGradient><linearGradient id="c-prb" x2="1" y2="0"><stop offset="0" stop-color="#5d6265"/><stop offset="0.3" stop-color="#f0f2f3"/><stop offset="0.6" stop-color="#9aa0a3"/><stop offset="1" stop-color="#3d4143"/></linearGradient><linearGradient id="c-ring" x2="1" y2="1"><stop offset="0" stop-color="#c9ccc9"/><stop offset="0.35" stop-color="#8c908c"/><stop offset="0.6" stop-color="#a9ada8"/><stop offset="1" stop-color="#4a4d4a"/></linearGradient><linearGradient id="c-beam" x2="0" y2="1"><stop offset="0" stop-color="#ff4034"/><stop offset="1" stop-color="#ffb199"/></linearGradient>
+<radialGradient id="c-hub"><stop offset="0" stop-color="#4a4e50"/><stop offset="1" stop-color="#1b1d1e"/></radialGradient>
+<radialGradient id="c-bolt" cx=".35" cy=".3"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#a9aeb1"/><stop offset="1" stop-color="#54595c"/></radialGradient>
+<radialGradient id="c-sh"><stop offset="0" stop-opacity=".8"/><stop offset="1" stop-opacity="0"/></radialGradient>
+<filter id="c-rust" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".035 .06" numOctaves="4" seed="8"/><feColorMatrix values="0 0 0 0 .42  0 0 0 0 .22  0 0 0 0 .12  0 5 0 0 -2.75"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="c-brush" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .7" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 1 0 0 -.36"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<clipPath id="c-clip"><path id="c-cp"/></clipPath></defs>
+<path d="M0 0H640V430H0z" fill="url(#c-bg)"/>
+<path d="M0 186H640V222H0z" fill="url(#c-top)"/><path d="M0 186H640V222H0z" filter="url(#c-rust)"/>
+<g clip-path="url(#c-clip)"><path d="M0 222H640V320H0z" fill="url(#c-cut)"/><path d="M0 222H640V320H0z" filter="url(#c-brush)"/><path id="c-ox" fill="none" stroke="#6b3216" stroke-width="15" opacity=".75"/><path id="c-ox2" fill="none" stroke="#a5532a" stroke-width="5"/><path d="M0 222H640V320H0z" filter="url(#c-rust)" opacity=".35"/></g>
+<path d="M0 222H640" stroke="#8fc4b1" stroke-width="2.5"/>
+<g id="c-bot"><ellipse cy="-1" rx="150" ry="11" fill="url(#c-sh)"/>
+<g transform="translate(-58 -48)"><circle r="38" fill="#17191a"/><circle r="38" fill="none" stroke="#3c3f3e" stroke-width="3"/></g><g transform="translate(74 -48)"><circle r="38" fill="#17191a"/><circle r="38" fill="none" stroke="#3c3f3e" stroke-width="3"/></g>
+<path d="M-52-96C-90-150-40-172-22-148S-46-118-30-112" fill="none" stroke="#0a0a0b" stroke-width="6"/><path d="M-52-97C-90-151-40-173-22-149" fill="none" stroke="#54585b" stroke-width="1.5"/>
+<path d="M-34-62h68v14h-68z" fill="#0c0d0e"/>
+<path d="M-108-104H108V-60Q108-54 102-54H-102Q-108-54-108-60z" fill="url(#c-box)"/><path d="M-108-103.500H108" stroke="#6a6e71"/>
+<path d="M-112-108H112V-102H-112z" fill="#d9dddf"/><path d="M-112-102.500H112" stroke="#5e6468"/>
+<path d="M-100-142H100L104-108H-104z" fill="url(#c-lid)"/><path d="M-100-142L-90-149H90L100-142z" fill="url(#c-lidt)"/><path d="M-100-142H100L104-108H-104z" filter="url(#c-brush)" opacity=".5"/>
+<path d="M-84-154h22l3 6h-28z" fill="#17181a"/><path d="M-82-154l8-5 12 5z" fill="#34373a"/>
+<g><rect x="16" y="-136" width="52" height="25" rx="3" fill="#121314" stroke="#3a3d40"/><rect x="21" y="-132" width="34" height="17" fill="#240504"/><text x="38" y="-119.5" text-anchor="middle" class="led">15.8V</text></g>
+<g transform="translate(-52 -125)"><path d="M-34-9H34V9H-34z" fill="#101112" stroke="#33363a"/><text y="5.500" text-anchor="middle" class="plate">MCR-2.0</text></g>
+<circle cx="-94" cy="-136" r="3" fill="url(#c-bolt)" stroke="#000" stroke-opacity=".5" stroke-width=".7"/><circle cx="-95" cy="-116" r="3" fill="url(#c-bolt)" stroke="#000" stroke-opacity=".5" stroke-width=".7"/><circle cx="92" cy="-136" r="3" fill="url(#c-bolt)" stroke="#000" stroke-opacity=".5" stroke-width=".7"/><circle cx="95" cy="-116" r="3" fill="url(#c-bolt)" stroke="#000" stroke-opacity=".5" stroke-width=".7"/><circle cx="-96" cy="-92" r="3" fill="url(#c-bolt)" stroke="#000" stroke-opacity=".5" stroke-width=".7"/><circle cx="-96" cy="-66" r="3" fill="url(#c-bolt)" stroke="#000" stroke-opacity=".5" stroke-width=".7"/><circle cx="96" cy="-92" r="3" fill="url(#c-bolt)" stroke="#000" stroke-opacity=".5" stroke-width=".7"/><circle cx="96" cy="-66" r="3" fill="url(#c-bolt)" stroke="#000" stroke-opacity=".5" stroke-width=".7"/><circle cx="-22" cy="-92" r="3" fill="url(#c-bolt)" stroke="#000" stroke-opacity=".5" stroke-width=".7"/><circle cx="24" cy="-92" r="3" fill="url(#c-bolt)" stroke="#000" stroke-opacity=".5" stroke-width=".7"/>
+<path d="M104-118C116-126 122-120 124-112" fill="none" stroke="#e0b13a" stroke-width="2"/><path d="M104-114C114-120 118-114 120-108" fill="none" stroke="#c33" stroke-width="2"/>
+<path d="M108-100h9v26h-9z" fill="#1b1d1f"/><rect x="113" y="-112" width="13" height="20" rx="1.500" fill="url(#c-serv)"/><path d="M111-104h17" stroke="#7d9bf2" stroke-width="1.500"/>
+<path d="M117-93h15l6 5v14l-6 5h-15z" fill="url(#c-cam)"/><path d="M138-89h8v16h-8z" fill="#4b5054"/><path d="M140-89v16M143-89v16" stroke="#24272a"/><path d="M146-91h5v20h-5z" fill="#6b7175"/><path d="M151-88Q155-81 151-74z" fill="#7fb0d8"/>
+<path d="M-108-88h-8v7h8z" fill="#9da2a5"/><path d="M-116-90h-5v10h5z" fill="#24272a"/><path d="M-121-85l-5-4V-158" stroke="#141517" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-128-90V-156" stroke="#5b6064" stroke-width="1.200"/>
+<path d="M4-66C22-92 30-60 18-40S14-20 9-14" fill="none" stroke="#dfe8ea" stroke-width="5" opacity=".6"/><path d="M4-66C22-92 30-60 18-40S14-20 9-14" fill="none" stroke="#fff" stroke-width="1.200" opacity=".8"/>
+<path d="M0-54V-78" stroke="#0d0d0e" stroke-width="6"/><path d="M-4-60h8v16h-8z" fill="#e8c31c"/><path d="M-6-45h12v8h-12z" fill="url(#c-prb)"/><path d="M-13-38h26v28h-26z" fill="url(#c-prb)"/><path d="M-13-31h26M-13-17h26" stroke="#4b5053" stroke-width="1"/><path d="M-15-11h30v10h-30z" fill="#26292b"/>
+<g transform="translate(-66 -41)"><circle r="42" fill="#1d1f1e"/><circle r="40.5" fill="url(#c-ring)"/><circle r="40.5" fill="none" stroke="#6d5a4a" stroke-width="1.6" stroke-dasharray="7 3 2 5 11 4"/><circle r="28" fill="#08090a" stroke="#3b3d3c" stroke-width="2"/><path d="M-24 -13A27 27 0 0 1 24 -13" fill="none" stroke="#000" stroke-width="7" opacity=".7"/><circle r="19" fill="url(#c-hub)"/><g class="turn"><g transform="rotate(0)"><circle cy="-34" r="2.6" fill="url(#c-bolt)" stroke="#222" stroke-width=".8"/><path d="M-1.6-34h3.2" stroke="#222" stroke-width=".8"/></g><g transform="rotate(60)"><circle cy="-34" r="2.6" fill="url(#c-bolt)" stroke="#222" stroke-width=".8"/><path d="M-1.6-34h3.2" stroke="#222" stroke-width=".8"/></g><g transform="rotate(120)"><circle cy="-34" r="2.6" fill="url(#c-bolt)" stroke="#222" stroke-width=".8"/><path d="M-1.6-34h3.2" stroke="#222" stroke-width=".8"/></g><g transform="rotate(180)"><circle cy="-34" r="2.6" fill="url(#c-bolt)" stroke="#222" stroke-width=".8"/><path d="M-1.6-34h3.2" stroke="#222" stroke-width=".8"/></g><g transform="rotate(240)"><circle cy="-34" r="2.6" fill="url(#c-bolt)" stroke="#222" stroke-width=".8"/><path d="M-1.6-34h3.2" stroke="#222" stroke-width=".8"/></g><g transform="rotate(300)"><circle cy="-34" r="2.6" fill="url(#c-bolt)" stroke="#222" stroke-width=".8"/><path d="M-1.6-34h3.2" stroke="#222" stroke-width=".8"/></g><g transform="rotate(45)"><circle cy="-12.5" r="3.4" fill="url(#c-bolt)"/><circle cy="-12.5" r="1.5" fill="#111"/></g><g transform="rotate(135)"><circle cy="-12.5" r="3.4" fill="url(#c-bolt)"/><circle cy="-12.5" r="1.5" fill="#111"/></g><g transform="rotate(225)"><circle cy="-12.5" r="3.4" fill="url(#c-bolt)"/><circle cy="-12.5" r="1.5" fill="#111"/></g><g transform="rotate(315)"><circle cy="-12.5" r="3.4" fill="url(#c-bolt)"/><circle cy="-12.5" r="1.5" fill="#111"/></g><circle r="6" fill="url(#c-bolt)"/><path d="M-5-3H5" stroke="#333" stroke-width="1.6"/></g><path d="M-33-19A38 38 0 0 1 4-38" fill="none" stroke="#fff" stroke-width="2.4" opacity=".4" stroke-linecap="round"/></g><g transform="translate(66 -41)"><circle r="42" fill="#1d1f1e"/><circle r="40.5" fill="url(#c-ring)"/><circle r="40.5" fill="none" stroke="#6d5a4a" stroke-width="1.6" stroke-dasharray="7 3 2 5 11 4"/><circle r="28" fill="#08090a" stroke="#3b3d3c" stroke-width="2"/><path d="M-24 -13A27 27 0 0 1 24 -13" fill="none" stroke="#000" stroke-width="7" opacity=".7"/><circle r="19" fill="url(#c-hub)"/><g class="turn"><g transform="rotate(0)"><circle cy="-34" r="2.6" fill="url(#c-bolt)" stroke="#222" stroke-width=".8"/><path d="M-1.6-34h3.2" stroke="#222" stroke-width=".8"/></g><g transform="rotate(60)"><circle cy="-34" r="2.6" fill="url(#c-bolt)" stroke="#222" stroke-width=".8"/><path d="M-1.6-34h3.2" stroke="#222" stroke-width=".8"/></g><g transform="rotate(120)"><circle cy="-34" r="2.6" fill="url(#c-bolt)" stroke="#222" stroke-width=".8"/><path d="M-1.6-34h3.2" stroke="#222" stroke-width=".8"/></g><g transform="rotate(180)"><circle cy="-34" r="2.6" fill="url(#c-bolt)" stroke="#222" stroke-width=".8"/><path d="M-1.6-34h3.2" stroke="#222" stroke-width=".8"/></g><g transform="rotate(240)"><circle cy="-34" r="2.6" fill="url(#c-bolt)" stroke="#222" stroke-width=".8"/><path d="M-1.6-34h3.2" stroke="#222" stroke-width=".8"/></g><g transform="rotate(300)"><circle cy="-34" r="2.6" fill="url(#c-bolt)" stroke="#222" stroke-width=".8"/><path d="M-1.6-34h3.2" stroke="#222" stroke-width=".8"/></g><g transform="rotate(45)"><circle cy="-12.5" r="3.4" fill="url(#c-bolt)"/><circle cy="-12.5" r="1.5" fill="#111"/></g><g transform="rotate(135)"><circle cy="-12.5" r="3.4" fill="url(#c-bolt)"/><circle cy="-12.5" r="1.5" fill="#111"/></g><g transform="rotate(225)"><circle cy="-12.5" r="3.4" fill="url(#c-bolt)"/><circle cy="-12.5" r="1.5" fill="#111"/></g><g transform="rotate(315)"><circle cy="-12.5" r="3.4" fill="url(#c-bolt)"/><circle cy="-12.5" r="1.5" fill="#111"/></g><circle r="6" fill="url(#c-bolt)"/><path d="M-5-3H5" stroke="#333" stroke-width="1.6"/></g><path d="M-33-19A38 38 0 0 1 4-38" fill="none" stroke="#fff" stroke-width="2.4" opacity=".4" stroke-linecap="round"/></g></g>
+<path id="c-beam1" fill="url(#c-beam)" opacity=".35"/><path id="c-beam2" class="pulse" stroke="#ff4034" stroke-width="3.500" fill="none"/><ellipse id="c-hit" rx="11" ry="3.500" fill="#ff4034"/>
+<g stroke="#4a4d51" stroke-width="1.500"><path d="M70 344H626M70 380H626M70 416H626" stroke-dasharray="3 6"/></g><g class="ax" text-anchor="end"><text x="60" y="351">10</text><text x="60" y="387">8</text><text x="60" y="423">6</text></g>
+<path id="c-area" fill="#ff4034" opacity=".16"/><polyline id="c-line" fill="none" stroke="#ff4034" stroke-width="3.500" stroke-linejoin="round"/><circle id="c-dot" r="6.500" fill="#ff4034" stroke="#fff" stroke-width="2.500"/></svg></div>
+<div><label for="pos">Drive the crawler <output id="posv"></output></label><input id="pos" type="range" min="0" max="100" value="68"></div>
+<p class="cap">Wall thickness in mm along the track. Drawn after the real MCR-2.0; the values are examples, not project data.</p></div></div><div class="shots">
+<figure class="big"><img src="img/crawler-main.jpg" alt="Silver and black four-wheeled crawler robot with an MCR-2.0 nameplate, standing on a green steel pipe" width="1659" height="1244" loading="lazy"><figcaption>The MCR-2.0 crawler on a steel pipe, with its camera at the front and the battery voltage display on the side.</figcaption></figure>
+<figure class="half"><img src="img/crawler-hanging.jpg" alt="Crawler clinging sideways to a large pipe in a dark pipe room" width="995" height="746" loading="lazy"><figcaption>Holding on to the side of a pipe by magnetic force.</figcaption></figure>
+<figure class="half"><img src="img/crawler-side.jpg" alt="Crawler on the side of a grey steel pipe next to a weld seam, seen from above" width="1200" height="900" loading="lazy"><figcaption>Beside a weld seam on a pipe in a pipe room.</figcaption></figure>
+<figure><img src="img/crawler-tank.jpg" alt="Crawler holding on to a vertical steel wall" width="530" height="442" loading="lazy"><figcaption>On an upright steel wall during on-site work.</figcaption></figure>
+<figure><img src="img/crawler-valve.jpg" alt="Crawler on a bright green pipe in front of a flanged valve" width="1200" height="900" loading="lazy"><figcaption>On a 460 mm pipe next to a valve.</figcaption></figure>
+<figure><img src="img/crawler-pipeline.jpg" alt="Crawler in the distance on a long green pipeline between a wall and bushes" width="1200" height="888" loading="lazy"><figcaption>Outdoors on a long pipeline.</figcaption></figure>
+</div><div class="end"><b style="width:25%"></b></div></section>
+
+<section class="paper" id="solar"><div class="bar"><span>Solar tracker, Apr to Jun 2026</span><span>Project 2 of 4</span></div><div class="in p"><div>
+<h2>Solar tracker <i>always facing the sun</i></h2>
+<p>A fixed panel only faces the sun for a short part of the day. In this joint project between THM in Germany and CESI in France, we worked on a panel that turns with it on two axes, one servo for each.</p>
+<p>I contributed to the embedded system and to integrating the tracking hardware, and I presented the technical part of our final presentation in June 2026.</p>
+<p class="tools">Arduino, ESP32, INA219, MQTT, Node-RED, SolidWorks, 3D printing, international teamwork</p>
+<div class="nums"><div><div class="a num">100 %</div>direct light, tracking</div><div><div class="a num" id="fix"></div>direct light, lying flat</div></div></div>
+<div class="fig"><div class="frame"><svg class="v" id="so" viewBox="0 0 480 280" role="img" aria-label="Sun moving across the sky, one panel turning with it and one lying flat"></svg></div>
+<div><label for="tod">Time of day <output id="todv"></output></label><input id="tod" type="range" min="6.5" max="17.5" step="0.25" value="9"></div>
+<p class="cap">Computer image made from our 3D parts, not a photo. The percentages are simplified geometry for a day from 6:00 to 18:00.</p></div></div>
+<style>
+.cad{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr);gap:20px 56px}.cad>div>*+*{margin-top:16px}
+#cv{display:block;width:100%;height:clamp(280px,40vw,440px);cursor:grab;touch-action:pan-y}.cad h3{font-size:26px;line-height:1.2}
+.cad .btns button{flex:1 1 auto}@media(min-width:900px){.cad{grid-template-columns:7fr 5fr;align-items:center}}
+</style>
+<div class="cad"><div class="frame"><canvas id="cv" tabindex="0" role="img" aria-label="3D model of the solar tracker or the selected part. Turn it with the mouse, a sideways swipe or the arrow keys."></canvas></div>
+<div><h3>The tracker, part by part</h3>
+<p>SolarNexus was built by a team of eight students, four from THM and four from CESI, as part of our project management course. Pick a part and drag to turn it.</p>
+<div class="btns" id="cadb"><button data-m="all" aria-pressed="true">Whole tracker</button><button data-m="frame" aria-pressed="false">U-clamp</button><button data-m="cradle" aria-pressed="false">Panel holder</button><button data-m="box" aria-pressed="false">Base</button><button data-m="servo" aria-pressed="false">Servo motor</button><button data-m="sun" aria-pressed="false">Solar panel</button><button data-m="ina" aria-pressed="false">INA219 sensor</button><button data-m="plate" aria-pressed="false">Nameplate</button></div>
+<p id="cadt" role="status"></p>
+<div id="tilt"><label for="rot">Rotate <output id="rov"></output></label><input id="rot" type="range" min="0" max="180" step="1" value="20"><label for="ti">Tilt <output id="tiv"></output></label><input id="ti" type="range" min="-90" max="90" step="1" value="35"></div>
+<p class="cap">Base, U-clamp, panel holder and nameplate are our original SolidWorks models, designed for 3D printing. Servo, solar panel and sensor are drawn as typical examples.</p>
+</div></div><style>
+.res .btns{margin-top:12px}#sp{height:340px}.res .num{font-size:clamp(52px,6vw,80px)}
+.build{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 56px;margin-top:clamp(36px,5vw,64px)}.build h3{font-size:26px;line-height:1.2}
+.build figure{margin:0}.build img{display:block;width:100%;height:auto;border:3px solid var(--fg)}.build figcaption{margin-top:10px;font-size:15px;line-height:1.45}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px 36px;margin-top:22px}.parts dt{font-weight:600;font-size:19px}.parts dd{margin:2px 0 0;opacity:.92}
+@media(min-width:700px){.build{grid-template-columns:minmax(0,300px) minmax(0,1fr)}}
+</style>
+<div class="cad res"><div class="frame"><svg id="sp" role="img" aria-label="Measured power against panel direction for five tilt angles"></svg></div>
+<div><h3>What we measured</h3>
+<p>The best point was 707 mW, with the panel facing 200° and tilted by 40°. Lying flat in the same direction, it gave 494 mW, so tilting it brought 43 % more power.</p>
+<div><div class="a num" id="spw"></div><span id="spt"></span></div>
+<div><div class="row"><span>Tilt</span></div><div class="btns" id="spb"></div></div>
+<div><label for="spd">Direction <output id="spdv"></output></label><input id="spd" type="range" min="140" max="220" step="10" value="200"></div>
+<p class="cap">Measured with the INA219 from 15:20, at 936 W/m² of sunlight and a 20 Ω load.</p></div></div>
+<div class="build"><figure style="max-width:340px"><svg class="dash" viewBox="0 0 320 278" role="img" aria-label="Solar control center dashboard: power curve from 12:57 to 13:16 and dials for power 66.92 mW, voltage 1.15 V and current 58.2 mA"><path d="M0 0H320V278H0z" fill="#17191c"/><path d="M0 0H320V34H0z" fill="#b3201a"/><text x="12" y="23" fill="#fff" font-size="15" font-weight="600" text-anchor="start">Solar control center</text><text x="12" y="52" fill="#a5a39d" font-size="13" font-weight="600" text-anchor="start">Tilt 0°</text><text x="308" y="52" fill="#a5a39d" font-size="13" font-weight="600" text-anchor="end">Direction 140°</text><path d="M36 166H308" stroke="#34373b"/><text x="32" y="170" fill="#a5a39d" font-size="13" font-weight="600" text-anchor="end">0</text><path d="M36 117H308" stroke="#34373b"/><text x="32" y="121" fill="#a5a39d" font-size="13" font-weight="600" text-anchor="end">500</text><path d="M36 68H308" stroke="#34373b"/><text x="32" y="72" fill="#a5a39d" font-size="12" font-weight="600" text-anchor="end">1000</text><polyline points="36,166 46,166 83,118 85,110 89,110 91,77 107,83 131,87 134,96 135,91 148,91 150,100 152,91 161,92 172,92 173,166 175,94 180,91 196,89 214,83 240,75 242,117 274,157 281,160 289,160 296,159" fill="none" stroke="#ff4034" stroke-width="2.500" stroke-linejoin="round"/><text x="36" y="184" fill="#a5a39d" font-size="13" font-weight="600" text-anchor="start">12:57</text><text x="147" y="184" fill="#a5a39d" font-size="13" font-weight="600" text-anchor="middle">13:05</text><text x="257" y="184" fill="#a5a39d" font-size="13" font-weight="600" text-anchor="middle">13:13</text><path d="M24 248A34 34 0 0 1 92 248" fill="none" stroke="#3d4145" stroke-width="9"/><path d="M24 248A34 34 0 0 1 24.5 242.1" fill="none" stroke="#ff4034" stroke-width="9"/><text x="58" y="245" fill="#fff" font-size="14" font-weight="600" text-anchor="middle">66.92</text><text x="58" y="267" fill="#a5a39d" font-size="13" font-weight="600" text-anchor="middle">Power, mW</text><path d="M126 248A34 34 0 0 1 194 248" fill="none" stroke="#3d4145" stroke-width="9"/><path d="M126 248A34 34 0 0 1 128.2 236.0" fill="none" stroke="#ff4034" stroke-width="9"/><text x="160" y="245" fill="#fff" font-size="14" font-weight="600" text-anchor="middle">1.15</text><text x="160" y="267" fill="#a5a39d" font-size="13" font-weight="600" text-anchor="middle">Voltage, V</text><path d="M228 248A34 34 0 0 1 296 248" fill="none" stroke="#3d4145" stroke-width="9"/><path d="M228 248A34 34 0 0 1 230.2 235.8" fill="none" stroke="#ff4034" stroke-width="9"/><text x="262" y="245" fill="#fff" font-size="14" font-weight="600" text-anchor="middle">58.2</text><text x="262" y="267" fill="#a5a39d" font-size="13" font-weight="600" text-anchor="middle">Current, mA</text></svg><figcaption>Our Node-RED dashboard during a test run, redrawn from the original screen.</figcaption></figure>
+<div><h3>How it is built</h3>
+<ol class="flow" style="margin-top:18px" aria-label="Data path"><li>Solar panel</li><li>INA219</li><li>Arduino</li><li>MQTT</li><li>Node-RED</li></ol>
+<dl class="parts">
+<div><dt>Arduino</dt><dd>Reads the sensor and moves the two servos.</dd></div>
+<div><dt>INA219 sensor</dt><dd>Measures the panel's voltage, current and power.</dd></div>
+<div><dt>Two 9 g servos</dt><dd>One for the direction, one for the tilt, 180° each.</dd></div>
+<div><dt>20 Ω load</dt><dd>Gave the most power of the four resistors we compared.</dd></div>
+<div><dt>MQTT</dt><dd>Sends the readings and angles from both countries over the internet.</dd></div>
+<div><dt>Node-RED dashboard</dt><dd>Shows live values and has a manual mode to set the angles.</dd></div>
+<div><dt>3D-printed parts</dt><dd>Base, U-clamp and panel holder, designed in SolidWorks.</dd></div>
+<div><dt>Virtual power plant</dt><dd>Trackers from several teams counted as one plant. Five of them delivered 1.2 Wh in 30 minutes.</dd></div>
+</dl></div></div>
+<div class="end"><b style="width:50%"></b></div></section>
+
+<style>
+#power .mframe{padding:0;overflow:hidden}#power .mframe svg{height:auto}.mk{cursor:pointer}.mk:hover .kc{opacity:.8}
+#pw{height:340px!important;touch-action:pan-y;cursor:crosshair}#pleg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;font-weight:600;margin-bottom:8px}#pleg i{display:inline-block;width:18px;height:4px;margin-right:8px;vertical-align:middle}
+#power .res .btns{margin-top:16px}#pd{height:260px!important}#power .build{align-items:start}
+#power .scr{margin-top:clamp(36px,5vw,64px)}#power .scr>*+*{margin-top:16px}.scr h3{font-size:26px;line-height:1.2}.gf{overflow-x:auto;padding:0!important}.gf img{display:block;width:100%;height:auto;min-width:720px}
+.gf table{width:100%;min-width:720px;border-collapse:collapse;font:16px/1.4 "Space Mono",monospace;font-variant-numeric:tabular-nums}.gf th,.gf td{padding:10px 14px;text-align:right;border-bottom:1px solid #3a3d41}.gf th{font:600 15px "Space Grotesk",sans-serif;color:#a5a39d}.gf th:first-child,.gf td:first-child{text-align:left}
+@media(min-width:900px){#power .build{grid-template-columns:5fr 7fr}}
+</style>
+<section class="red" id="power"><div class="bar"><span>Power monitoring, winter 2025/26</span><span>Project 3 of 4</span></div><div class="in p"><div>
+<h2>Power monitoring <i>from meter to dashboard</i></h2>
+<p>How much power does a laboratory really use, and when? In a student team at THM, I worked on a system that reads the power meter of a laboratory supply, stores every value and shows it live.</p>
+<ol class="flow" aria-label="Data path"><li>Power meter</li><li>Modbus TCP</li><li>Python</li><li>InfluxDB</li><li>Grafana</li></ol>
+<p class="tools">Modbus TCP, Python, InfluxDB, Grafana, Docker, MATLAB, three-phase measurement</p>
+<p>The meter here replays five minutes of our own recording. Press its keys to change what it shows.</p>
+<div class="btns"><button id="pplay">Play the recording</button></div></div>
+<div class="fig"><div class="frame mframe"><svg id="meter" viewBox="0 0 560 500" role="img" aria-label="Three-phase power meter"></svg></div>
+<p class="cap">My own drawing of a panel meter, showing measured values. The real device is a DEIF MIC-2 MKII.</p></div></div>
+<div class="cad res"><div class="frame"><div id="pleg"></div><svg id="pw" role="img" aria-label="Chart of the recorded values over five minutes. Use the time slider to read single values."></svg></div>
+<div><h3>What we measured</h3>
+<div class="btns" id="pb"></div>
+<div><div class="a num" id="watt"></div><span id="pwt"></span></div>
+<p id="pfind" role="status"></p>
+<div><label for="pt">Time <output id="ptv"></output></label><input id="pt" type="range" min="0" max="286" step="1" value="191"></div>
+<div class="btns"><button id="pplay2">Play the recording</button></div>
+<p class="cap">Curves read from our Grafana charts, so values between the peaks are approximate.</p></div></div>
+<div class="scr"><h3>The real screens</h3>
+<p>Our own Grafana screens and stored readings from the project. Pick one.</p>
+<div class="btns" id="gb"></div>
+<div class="frame gf" tabindex="0" role="group" aria-label="Selected screen"><img id="gi" src="img/grafana-gauges.jpg" width="1547" height="746" loading="lazy" alt=""><table id="gt" hidden><thead><tr><th>Time</th><th>Hz</th><th>L1, V</th><th>L2, V</th><th>L3, V</th><th>L1-L2, V</th><th>L2-L3, V</th><th>L3-L1, V</th></tr></thead><tbody><tr><td>16:28:46</td><td>50.00</td><td>225.20</td><td>225.02</td><td>226.26</td><td>389.62</td><td>390.40</td><td>391.75</td></tr><tr><td>16:28:47</td><td>50.00</td><td>225.39</td><td>225.06</td><td>226.34</td><td>389.42</td><td>390.60</td><td>392.22</td></tr><tr><td>16:28:51</td><td>50.00</td><td>225.28</td><td>225.08</td><td>226.47</td><td>389.56</td><td>390.68</td><td>391.95</td></tr><tr><td>16:28:56</td><td>50.00</td><td>225.35</td><td>225.18</td><td>226.34</td><td>389.43</td><td>390.69</td><td>392.15</td></tr><tr><td>16:28:58</td><td>50.00</td><td>225.40</td><td>225.17</td><td>226.51</td><td>389.59</td><td>390.98</td><td>392.13</td></tr><tr><td>16:29:02</td><td>50.00</td><td>225.10</td><td>225.09</td><td>226.32</td><td>389.29</td><td>390.69</td><td>392.05</td></tr><tr><td>16:29:06</td><td>50.00</td><td>225.35</td><td>225.34</td><td>226.55</td><td>389.62</td><td>391.09</td><td>392.26</td></tr><tr><td>16:29:07</td><td>50.00</td><td>225.40</td><td>225.28</td><td>226.73</td><td>389.67</td><td>391.09</td><td>392.47</td></tr></tbody></table></div>
+<p class="cap" id="gc" role="status"></p></div>
+<div class="build"><figure><div class="frame"><svg id="pd" role="img" aria-label="Voltage of the three phases on 18 December 2025 between 16:28 and 16:43, all between 224 and 227 volts"></svg></div><figcaption>Phase voltage in V on 18 December 2025: 319 readings in 15 minutes, exported and analysed in MATLAB. L3 (white) stayed about 1.4 V above L2 (red).</figcaption></figure>
+<div><h3>How it is built</h3>
+<dl class="parts">
+<div><dt>Power meter</dt><dd>Measures voltage, current, power and frequency on all three phases.</dd></div>
+<div><dt>Modbus TCP</dt><dd>Carries the meter's values over the network. The computer asks, the meter answers.</dd></div>
+<div><dt>Python script</dt><dd>Our first version. It reads the meter and saves the values to the database or a CSV file.</dd></div>
+<div><dt>TypeScript app</dt><dd>The team's second version. It reads several meters at once and has its own live web page.</dd></div>
+<div><dt>InfluxDB</dt><dd>A database made for values with a time stamp.</dd></div>
+<div><dt>Grafana</dt><dd>Turns the stored values into live charts and gauges.</dd></div>
+<div><dt>Docker Compose</dt><dd>Starts the database and the dashboard together with one file.</dd></div>
+<div><dt>MATLAB</dt><dd>Used for a closer look at the exported data.</dd></div>
+</dl></div></div>
+<div class="end"><b style="width:75%"></b></div></section>
+
+<section id="gesture"><div class="bar"><span>Gesture robot, Jul to Aug 2023</span><span>Project 4 of 4</span></div><div class="in p"><div>
+<h2>Gesture robot <i>steered from a phone</i></h2>
+<p>In a team of five, we built a mobile robot with a wooden chassis, four 30 rpm DC motors and a motor driver. A Raspberry Pi runs it, a buck converter supplies the right voltage, and Wi-Fi connects it to a mobile app.</p>
+<p>Gesture control turns movements in the app into motor commands.</p>
+<p class="tools">Raspberry Pi, DC motors, motor driver, buck converter, Wi-Fi</p>
+<div class="nums"><div><div class="a num" id="wl"></div>rpm, left wheels</div><div><div class="a num" id="wr"></div>rpm, right wheels</div></div></div>
+<div class="fig"><div class="frame"><svg class="v" id="ro" viewBox="0 0 480 280" role="img" aria-label="Top view of the robot and the track it has driven"></svg></div>
+<div class="ctl"><div class="pad" id="pad" tabindex="0" role="group" aria-label="Steering pad. Use the arrow keys to drive."><b id="knob"></b></div><p style="flex:1 1 200px">Drag the red dot to drive the robot. With a keyboard, select the pad and use the arrow keys.</p></div>
+</div></div><div class="end"><b style="width:100%"></b></div></section>
+
+<style>
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:36px 48px;margin-top:40px}
+.path dl{margin-top:14px}.path h3{color:var(--ac)}.path dt{font-weight:600;font-size:19px;line-height:1.35}.path dd{margin:4px 0 18px;opacity:.9}
+.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px 56px;margin-top:40px}
+.jobs .a{font-size:clamp(30px,3.6vw,44px)}.jobs ul{padding-left:1.1em;margin-top:14px}.jobs li+li{margin-top:8px}
+.roles{list-style:none;padding:0;display:grid;gap:14px}.roles li{background:var(--r);color:#fff;border:2px solid var(--p);padding:12px 18px;font-size:clamp(26px,3.6vw,44px);width:80%}
+.roles li:nth-child(2){margin-left:10%}.roles li:nth-child(3){margin-left:20%}
+footer dl{display:grid;grid-template-columns:auto 1fr;gap:12px 28px;margin-top:32px;font-size:20px}footer dt{font-weight:600}footer dd{overflow-wrap:anywhere}.bar>span+span{flex:none}
+@media(max-width:600px){footer dl{grid-template-columns:minmax(0,1fr);gap:0}footer dd{margin-bottom:14px}}
+</style>
+<section class="red" id="experience"><div class="bar"><span>Experience</span></div><div class="in"><h2>Two internships <i>in robotics, Kolkata</i></h2>
+<div class="jobs">
+<div><h3 class="a">Together Solutions</h3><p><b>Engineering intern</b>, Nov 2023 to Jun 2024</p><ul><li>Designed and 3D-printed robot parts to project requirements</li><li>Tested electronic components on their own and inside complete robot setups</li><li>Built and assembled robot mechanisms and structural parts</li><li>Supported on-site work at HPCL and Tata Steel under their safety rules</li></ul></div>
+<div><h3 class="a">Inspecto 3D</h3><p><b>Internship trainee</b>, Jul to Aug 2023</p><ul><li>Programmed and tested ESP32 and ESP8266 microcontrollers</li><li>Used a Raspberry Pi for prototyping, data processing and automation</li><li>Designed parts in SolidWorks and prepared them for printing in Ultimaker Cura</li><li>Prepared a robot chassis from aluminium sheet</li></ul></div>
+</div></div><div class="end"></div></section>
+<section id="path"><div class="bar"><span>Background</span></div><div class="in"><h2>Background <i>robotics first, then control</i></h2>
+<div class="path">
+<div><h3>Education</h3><dl><dt>M.Sc. Control, Computer and Communication Engineering</dt><dd>THM, Friedberg. Since October 2025, specialising in control engineering.</dd><dt>B.Tech. Robotics and Automation Engineering</dt><dd>The Neotia University, Kolkata. 2020 to 2024, final grade 8.57 out of 10.</dd></dl>
+<h3>KUKA training</h3><dl><dt>Robot programming, advanced, and simulation</dt><dd>AKGEC KUKA Training Centre, June 2023</dd><dt>Robot programming, basic, and simulation</dt><dd>AKGEC KUKA Training Centre, July to August 2022</dd></dl></div>
+<div><h3>Robots and hardware</h3><dl><dt>Robotics</dt><dd>KUKA and KINOVA arms, robot programming and simulation, motors and motor drivers</dd><dt>Embedded</dt><dd>Arduino, ESP32, ESP8266, Raspberry Pi</dd><dt>Design</dt><dd>SolidWorks, Ultimaker Cura, KiCad, FEMM 4.2, pneumatic and hydraulic simulation</dd></dl></div>
+<div><h3>Control and data</h3><dl><dt>Control</dt><dd>Control systems, signal processing and numerical methods with MATLAB and Scilab</dd><dt>Industrial data</dt><dd>Modbus TCP, MQTT, InfluxDB, Grafana</dd><dt>Programming</dt><dd>Python, C and C++ as supporting skills</dd><dt>Languages</dt><dd>English (fluent), German (A2, learning)</dd></dl></div>
+</div></div><div class="end"></div></section>
+<style>
+#docs .top2{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.grp{margin-top:40px}.grp h3{font-size:26px;border-bottom:2px solid;padding-bottom:8px}
+.doc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;padding:14px 0;border-bottom:1px solid #0d0d0f55}
+.doc b{display:block;font-size:19px;line-height:1.3;overflow-wrap:anywhere}.doc small{font-size:14px}.doc small.on{color:var(--r);font-weight:600}
+.doc .btns{gap:8px}.doc button{padding:6px 12px}button.solid{background:var(--r);border-color:var(--r);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+#df{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px 24px;border:3px solid;padding:18px;margin-top:24px}#df[hidden],[hidden]{display:none!important}
+#df label{display:grid;gap:6px}#df input{font:16px "Space Grotesk",sans-serif;min-height:44px;width:100%;padding:8px 10px;border:2px solid var(--k);border-radius:0;background:#fff;color:var(--k)}
+#view{width:min(960px,96vw);height:92vh;max-height:none;max-width:none;padding:0;border:3px solid var(--p);background:var(--k);color:var(--p)}#view::backdrop{background:#000c}
+#view .bar{position:sticky;top:0;background:var(--k);padding:10px 14px;align-items:center;font:600 16px "Space Grotesk",sans-serif;z-index:1}#view .bar span{overflow-wrap:anywhere}#view .btns{flex:none}
+#pages{padding:14px;display:grid;gap:14px}#pages canvas,#pages img{width:100%;height:auto;display:block;background:#fff}
+#docs .tick{display:flex;gap:12px;align-items:flex-start;justify-content:flex-start;font-weight:400;cursor:pointer;padding:8px 0}#docs .tick input{flex:none;width:22px;height:22px;margin:2px 0 0;accent-color:var(--r);cursor:pointer}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 48px;margin-top:32px}.qs fieldset{border:0;padding:0;margin:0}.qs legend{padding:0 0 6px;font-size:22px;font-weight:600;border-bottom:2px solid;width:100%;margin-bottom:6px}
+.req{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px 56px;margin-top:44px;border-top:3px solid;padding-top:28px}#docs .req h3,#open h3,#gnote h3{font-size:26px;line-height:1.2}
+#docs .req label,#docs form>label,#open label,#gform label{display:block;margin:14px 0 6px}#docs .req input,#docs textarea,.line input{font:16px/1.4 "Space Grotesk",sans-serif;min-height:44px;width:100%;padding:8px 10px;border:2px solid var(--k);border-radius:0;background:#fff;color:var(--k)}
+#docs{color-scheme:light}#rp,#gtext{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border-left:0;padding:16px;margin:14px 0;max-width:none}a.b{display:inline-flex;align-items:center;font:600 16px "Space Grotesk",sans-serif;min-height:44px;padding:8px 16px;border:2px solid;text-decoration:none}a.b:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}a.solid{background:var(--r);border-color:var(--r);color:#fff}#docs .cap{margin-top:12px}
+.line{display:flex;flex-wrap:wrap;gap:10px}.line input{flex:1 1 240px}#open,#gnote{border:3px solid;padding:18px;margin-top:28px}#oc{font-family:"Space Mono",monospace;text-transform:uppercase}#gform{margin-top:24px}#omsg:empty{display:none}#omsg{margin-top:12px;font-weight:600}
+.doc small{display:block}
+@media(max-width:700px){.doc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="paper" id="docs"><div class="bar"><span>Documents</span><span id="dwho"></span></div><div class="in"><h2>Documents <i>certificates and transcripts</i></h2>
+<div id="visitor"><p style="margin-top:18px">These documents are private. Tick the ones you need and write to me. I will send you a link and a code that open only those documents.</p>
+<form id="ask"><div class="qs">
+<fieldset><legend>Master</legend><label class="tick" for="q1"><input type="checkbox" id="q1" value="Enrolment certificate, winter 2026/27 (English)"><span>Enrolment certificate, winter 2026/27 (English)</span></label><label class="tick" for="q2"><input type="checkbox" id="q2" value="Enrolment certificate, winter 2026/27 (German)"><span>Enrolment certificate, winter 2026/27 (German)</span></label><label class="tick" for="q3"><input type="checkbox" id="q3" value="THM transcript of records"><span>THM transcript of records</span></label></fieldset>
+<fieldset><legend>Bachelor</legend><label class="tick" for="q4"><input type="checkbox" id="q4" value="B.Tech. degree certificate"><span>B.Tech. degree certificate</span></label><label class="tick" for="q5"><input type="checkbox" id="q5" value="B.Tech. final transcript"><span>B.Tech. final transcript</span></label><label class="tick" for="q6"><input type="checkbox" id="q6" value="B.Tech. provisional certificate"><span>B.Tech. provisional certificate</span></label><label class="tick" for="q7"><input type="checkbox" id="q7" value="Grade sheets, semesters 1 to 8"><span>Grade sheets, semesters 1 to 8</span></label><label class="tick" for="q8"><input type="checkbox" id="q8" value="Two recommendation letters"><span>Two recommendation letters</span></label></fieldset>
+<fieldset><legend>Internships</legend><label class="tick" for="q9"><input type="checkbox" id="q9" value="Together Solutions, internship certificate"><span>Together Solutions, internship certificate</span></label><label class="tick" for="q10"><input type="checkbox" id="q10" value="Inspecto 3D, internship certificate"><span>Inspecto 3D, internship certificate</span></label></fieldset>
+<fieldset><legend>Training and awards</legend><label class="tick" for="q11"><input type="checkbox" id="q11" value="KUKA robot programming, advanced"><span>KUKA robot programming, advanced</span></label><label class="tick" for="q12"><input type="checkbox" id="q12" value="KUKA robot programming, basic"><span>KUKA robot programming, basic</span></label><label class="tick" for="q13"><input type="checkbox" id="q13" value="Quizzathon and poster awards 2022"><span>Quizzathon and poster awards 2022</span></label></fieldset>
+<fieldset><legend>Languages and admission</legend><label class="tick" for="q14"><input type="checkbox" id="q14" value="IELTS result"><span>IELTS result</span></label><label class="tick" for="q15"><input type="checkbox" id="q15" value="Goethe certificate, German A1"><span>Goethe certificate, German A1</span></label><label class="tick" for="q16"><input type="checkbox" id="q16" value="APS certificate"><span>APS certificate</span></label></fieldset>
+<fieldset><legend>School</legend><label class="tick" for="q17"><input type="checkbox" id="q17" value="Class 12 certificate and mark sheet"><span>Class 12 certificate and mark sheet</span></label><label class="tick" for="q18"><input type="checkbox" id="q18" value="Class 10 certificate and mark sheet"><span>Class 10 certificate and mark sheet</span></label></fieldset>
+</div>
+<div class="req"><div><h3>Your request</h3><p id="rcount" role="status"></p>
+<label for="rn">Your name</label><input id="rn" autocomplete="name" maxlength="80"><label for="rc">Company</label><input id="rc" autocomplete="organization" maxlength="80"><label for="rm">Message, if you like</label><textarea id="rm" rows="3" maxlength="600"></textarea></div>
+<div><h3>Your message</h3><p id="rp"></p><div class="btns"><a class="b solid" id="rmail" href="mailto:arnab.sau.de@gmail.com">Send by email</a><a class="b" id="rwa" href="https://wa.me/4915565861394" target="_blank" rel="noopener">Send by WhatsApp</a><button type="button" id="rcopy">Copy message</button><a class="b" href="https://www.linkedin.com/in/arnab-sau" target="_blank" rel="noopener">Open LinkedIn</a></div>
+<p class="cap" id="rmsg" role="status">Email and WhatsApp open with this text filled in, and you press send there. If nothing opens, copy the message and send it to arnab.sau.de@gmail.com.</p></div></div></form></div>
+</div><div class="end"></div></section>
+<section id="next"><div class="bar"><span>Looking for</span></div><div class="in p"><div><h2>Open to <i>work with real hardware</i></h2><p>Mechatronics and control roles: mechanical, electrical, electronics or design. Based in Gießen, open to all of Germany and other Schengen countries.</p></div>
+<ul class="roles a"><li>Working student job</li><li>Internship</li><li>Master's thesis</li></ul></div><div class="end"></div></section>
+</main>
+<footer class="red" id="contact"><div class="bar"><span>Contact</span></div><div class="in"><h2>Get <i>in touch</i></h2><dl id="who"></dl></div><div class="end"></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* Contact details: fill in the values here */
+const contact={LinkedIn:'https://www.linkedin.com/in/arnab-sau',Email:'arnab.sau.de@gmail.com',Phone:'+49 155 65861394',Location:'Gießen, Germany'};
+for(const k in contact){const t=document.createElement('dt'),d=document.createElement('dd'),v=contact[k];t.textContent=k;
+ if(/^https:|@|^\+/.test(v)){const a=document.createElement('a');a.href=/^h/.test(v)?v:/@/.test(v)?'mailto:'+v:'tel:'+v.replace(/ /g,'');a.textContent=v.replace(/^https:\/\/(www\.)?/,'');d.append(a)}else d.textContent=v||'To be added';$('who').append(t,d)}
+
+/* ---- robot arm ---- */
+const NS='http://www.w3.org/2000/svg',S=1.75,OX=50,OY=190,B=[760,548],L=440,W=[34,-60];
+const strokes=['M0 100L35 0 70 100','M14 64H56','M92 45V100','M92 66C97 48 109 43 122 48','M140 45V100','M140 68C144 38 178 36 178 68V100','M238 62C228 38 196 42 196 73 196 104 228 108 238 84','M238 45V100','M262 0V100','M262 62C272 38 304 42 304 73 304 104 272 108 262 84'];
+const path=[];
+for(const d of strokes){const p=document.createElementNS(NS,'path');p.setAttribute('d',d);
+ const n=p.getTotalLength(),a=[];for(let s=0;s<=n;s+=1)a.push(p.getPointAtLength(s));a.push(p.getPointAtLength(n));
+ const q=a.map(o=>[OX+o.x*S,OY+o.y*S]);path.push(q);
+ const g=document.createElementNS(NS,'polyline');g.setAttribute('points',q.join(' '));$('guide').append(g)}
+const V=430,DT=1/480,REST=[662,300];
+/* reference trajectory: [x,y,penDown] every DT */
+function plan(){const r=[];let at=REST;
+ const go=(b,pen,v)=>{const n=Math.max(1,Math.ceil(Math.hypot(b[0]-at[0],b[1]-at[1])/v/DT));for(let i=1;i<=n;i++)r.push([at[0]+(b[0]-at[0])*i/n,at[1]+(b[1]-at[1])*i/n,pen]);at=b};
+ const wait=(t,pen)=>{for(let i=0;i<t/DT;i++)r.push([...at,pen])};
+ for(const s of path){go(s[0],0,1100);wait(.13,0);for(const p of s.slice(1))go(p,1,V);wait(.1,1)}
+ go(REST,0,800);wait(.6,0);return r}
+const ref=plan();
+function ik(p){let x=p[0]+W[0]-B[0],y=p[1]+W[1]-B[1],d=Math.max(90,Math.min(2*L-2,Math.hypot(x,y))),t=Math.atan2(y,x);if(t>0)t-=2*Math.PI;const c=Math.acos(d/2/L);return[t+c,t-c]}
+let tgt=REST,q,w,k=0,line=null,pts=[],pen=0,mode='write',goal=REST,down=0,run=0,last=0,err=0,cnt=0;
+const wn=()=>+$('wn').value,ze=()=>+$('ze').value;
+const tip=()=>[B[0]+L*Math.cos(q[0])+L*Math.cos(q[1])-W[0],B[1]+L*Math.sin(q[0])+L*Math.sin(q[1])-W[1]];
+function draw(){const e=[B[0]+L*Math.cos(q[0]),B[1]+L*Math.sin(q[0])],t=tip(),g=180/Math.PI;
+ $('l1').setAttribute('transform',`translate(${B})rotate(${q[0]*g})`);
+ $('l2').setAttribute('transform',`translate(${e})rotate(${q[1]*g})`);
+ $('ret').setAttribute('transform',`translate(${tgt[0]},${tgt[1]})`);$('pen').setAttribute('transform',`translate(${t})`);if(line)line.setAttribute('points',pts.join(' '))}
+function sim(r){tgt=r;const a=ik(r),n=wn(),z=ze();
+ for(const i of[0,1]){w[i]+=(n*n*(a[i]-q[i])-2*z*n*w[i])*DT;q[i]+=w[i]*DT}
+ if(r[2]){const t=tip();if(!pen){if(line)line.setAttribute('points',pts.join(' '));line=document.createElementNS(NS,'polyline');pts=[];$('inkg').append(line)}
+  if(k%4==0||!pts.length)pts.push(t.map(v=>v.toFixed(1)));err+=Math.hypot(t[0]-r[0],t[1]-r[1]);cnt++}
+ pen=r[2];k++}
+function finish(){run=0;$('msg').textContent=`Mean tracking error: ${(err/cnt/S).toFixed(1)} % of letter height.`}
+function frame(t){if(!run)return;let n=Math.min(40,Math.round((t-last)/1000/DT));last=t;
+ while(n-->0){if(mode=='write'){if(k>=ref.length){draw();finish();return}sim(ref[k])}else sim([...goal,down])}
+ draw();requestAnimationFrame(frame)}
+function start(){const on=run;run=1;last=performance.now();if(!on)requestAnimationFrame(frame)}
+function clear(){$('inkg').replaceChildren();line=null;pts=[];pen=0;k=0;err=cnt=0;q=ik(REST);w=[0,0]}
+function write(){mode='write';$('take').setAttribute('aria-pressed','false');$('stage').classList.remove('draw');clear();$('guide').style.display='';$('msg').textContent='Writing…';
+ if(still){while(k<ref.length)sim(ref[k]);draw();finish()}else{draw();start()}}
+$('take').onclick=()=>{if(mode=='draw'){write();return}
+ mode='draw';clear();goal=REST;down=0;$('guide').style.display='none';$('take').setAttribute('aria-pressed','true');$('stage').classList.add('draw');$('msg').textContent='Press and drag on the black area. The arm follows with the tuning you set.';start()};
+const at=e=>{const m=$('stage').getScreenCTM().inverse(),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);return[Math.max(10,Math.min(1060,p.x)),Math.max(20,Math.min(590,p.y))]};
+$('stage').addEventListener('pointerdown',e=>{if(mode!='draw')return;goal=at(e);down=1;$('stage').setPointerCapture(e.pointerId)});
+$('stage').addEventListener('pointermove',e=>{if(mode=='draw')goal=at(e)});
+for(const n of['pointerup','pointercancel'])$('stage').addEventListener(n,()=>down=0);
+
+
+/* ---- plots ---- */
+const P='#eceae4',H='#ff4034',G='#8d8b86';
+const line2=(a,x,y,c,wd=3)=>`<polyline fill="none" stroke="${c}" stroke-width="${wd}" stroke-linejoin="round" points="${a.map(p=>x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)).join(' ')}"/>`;
+const text=(x,y,s,c,an='start')=>`<text x="${x}" y="${y}" fill="${c}" font-size="14" font-weight="600" text-anchor="${an}">${s}</text>`;
+function step(){const n=wn(),z=ze(),a=[];let y=0,v=0,m=0;for(let i=0;i<=1500;i++){if(i%6==0)a.push([i/1000,y]);v+=(n*n*(1-y)-2*z*n*v)/1000;y+=v/1000;m=Math.max(m,y)}
+ $('wnv').textContent=n+' rad/s';$('zev').textContent=z.toFixed(2);$('os').textContent='Overshoot '+Math.round(Math.max(0,m-1)*100)+' %';
+ const W=$('step').clientWidth;$('step').innerHTML=`<path d="M0 48H${W}" stroke="${G}" stroke-dasharray="4 5"/>`+line2(a,t=>t/1.5*W,u=>94-u*46,H,4)}
+/* ---- project scenes ---- */
+const thick=x=>10-3.1*Math.exp(-(((x-420)/42)**2))-1.3*Math.exp(-(((x-215)/30)**2))+.12*Math.sin(x/11)+.1*Math.sin(x/3.7)+.07*Math.sin(x/2.1+1);
+const wallY=x=>222+thick(x)*8.6,plotY=x=>524-thick(x)*18;
+{const e=[];for(let i=0;i<=640;i+=3)e.push(i+' '+wallY(i).toFixed(1));e.push('640 '+wallY(640).toFixed(1));const d='M'+e.join('L');$('c-cp').setAttribute('d',d+'V222H0Z');$('c-ox').setAttribute('d',d);$('c-ox2').setAttribute('d',d)}
+function crawl(){const u=+$('pos').value,x=136+u*3.46,y=wallY(x),b=[],A=(i,k,v)=>$(i).setAttribute(k,v);for(let i=70;i<x;i+=3)b.push(i+' '+plotY(i).toFixed(1));b.push(x+' '+plotY(x).toFixed(1));
+ A('c-bot','transform',`translate(${x} 218)`);document.querySelectorAll('#cr .turn').forEach(t=>t.setAttribute('transform',`rotate(${(x-136)/41*180/Math.PI})`));
+ A('c-beam1','d',`M${x-9} 218h18L${x+13} ${y}h-26z`);A('c-beam2','d',`M${x} 219V${y}`);A('c-hit','cx',x);A('c-hit','cy',y);
+ A('c-line','points',b.join(' '));A('c-area','d','M'+b.join('L')+`V416H70Z`);A('c-dot','cx',x);A('c-dot','cy',plotY(x));
+ $('mm').textContent=thick(x).toFixed(1)+' mm';$('posv').textContent=u+' cm'}
+function sun(){const t=+$('tod').value,g=(t-6)/12*Math.PI,x=240-200*Math.cos(g),y=225-185*Math.sin(g),d=90-g*180/Math.PI;
+ const pan=(c,r)=>`<path d="M${c-5} 180h10v48h-10z" fill="#8d8b86"/><g transform="translate(${c} 180) rotate(${-r})"><path d="M-54-7H54V7H-54z" fill="${P}"/><path d="M-50-7H-20M-16-7H16M20-7H50" stroke="${H}" stroke-width="5"/></g>`;
+ const ray=c=>[-24,0,24].map(o=>{const bx=c+o*(c<240?Math.cos(d*Math.PI/180):1),by=180-(c<240?o*Math.sin(d*Math.PI/180):0)-6,sx=-Math.cos(g),sy=-Math.sin(g);return`M${bx+sx*8} ${by+sy*8}L${bx+sx*50} ${by+sy*50}`}).join('');
+ $('so').innerHTML=`<path d="M40 225A200 185 0 0 1 440 225" fill="none" stroke="#444" stroke-width="2" stroke-dasharray="5 6"/><circle cx="${x}" cy="${y}" r="26" fill="${H}"/><path d="${ray(150)}${ray(330)}" stroke="${H}" stroke-width="2"/>${pan(150,d)}${pan(330,0)}<path d="M0 228H480" stroke="${P}" stroke-width="3"/>
+ <g fill="${P}" font-size="20" font-weight="600" text-anchor="middle"><text x="150" y="260">Tracking</text><text x="330" y="260">Lying flat</text></g>`;
+ $('fix').textContent=Math.round(Math.sin(g)*100)+' %';$('todv').textContent=Math.floor(t)+':'+String(t%1*60).padStart(2,'0')}
+let jx=0,jy=0,bx=70,by=215,ba=-.5,trail=[[70,215]],going=0,lt=0;
+function move(dt){const l=Math.max(-1,Math.min(1,jy+jx)),r=Math.max(-1,Math.min(1,jy-jx));ba+=(l-r)*1.5*dt;bx+=(l+r)/2*85*Math.cos(ba)*dt;by+=(l+r)/2*85*Math.sin(ba)*dt;
+ bx=Math.max(40,Math.min(440,bx));by=Math.max(40,Math.min(240,by));const q=trail.at(-1);if(Math.hypot(q[0]-bx,q[1]-by)>3){trail.push([bx,by]);if(trail.length>500)trail.shift()}return[l,r]}
+function bot(l=0,r=0){const w=(x,y,s)=>`<path d="M${x-13} ${y-6}h26v12h-26z" fill="#8d8b86"/>`+(s?`<path d="M${x} ${y}h${s*26}" stroke="${H}" stroke-width="6"/>`:'');
+ $('ro').innerHTML=`<path d="${[1,2,3,4,5,6,7].map(i=>`M${i*60} 0V280`).join('')}${[1,2,3,4].map(i=>`M0 ${i*56}H480`).join('')}" stroke="#2a2a2d"/>`+line2([...trail,[bx,by]],v=>v,v=>v,H,4)
+ +`<g transform="translate(${bx} ${by}) rotate(${ba*180/Math.PI})">${w(-18,-26,l)}${w(18,-26,l)}${w(-18,26,r)}${w(18,26,r)}<path d="M-34-20H28L36-12V12L28 20H-34z" fill="${P}"/><path d="M-22-11H6V11H-22z" fill="#b3201a"/><circle cx="22" cy="0" r="5" fill="#0d0d0f"/></g>`;
+ $('wl').textContent=Math.round(l*30);$('wr').textContent=Math.round(r*30)}
+function drive(t){const m=move(Math.min(.05,(t-lt)/1000));lt=t;bot(...m);if(jx||jy)requestAnimationFrame(drive);else{going=0;bot()}}
+function steer(x,y){const d=Math.max(1,Math.hypot(x,y));jx=x/d;jy=y/d;$('knob').style.transform=`translate(${jx*52}px,${-jy*52}px)`;if((jx||jy)&&!going){going=1;lt=performance.now();requestAnimationFrame(drive)}}
+const pad=$('pad'),pt=e=>{const b=pad.getBoundingClientRect();steer((e.clientX-b.left-b.width/2)/60,-(e.clientY-b.top-b.height/2)/60)};let held=0;
+pad.addEventListener('pointerdown',e=>{held=1;pad.setPointerCapture(e.pointerId);pt(e)});pad.addEventListener('pointermove',e=>held&&pt(e));
+for(const n of['pointerup','pointercancel'])pad.addEventListener(n,()=>{held=0;steer(0,0)});
+const keys={};const kd=()=>steer(((keys.ArrowRight||0)-(keys.ArrowLeft||0))*.6,(keys.ArrowUp||0)-(keys.ArrowDown||0));
+for(const n of['keydown','keyup'])pad.addEventListener(n,e=>{if(/^Arrow/.test(e.key)){e.preventDefault();keys[e.key]=n=='keydown'?1:0;kd()}});
+pad.addEventListener('blur',()=>{for(const k in keys)keys[k]=0;steer(0,0)});
+jy=.8;for(const s of[.12,-.3,.42]){jx=s;for(let i=0;i<70;i++)move(.03)}jx=jy=0;bot();crawl();sun();
+let deb;const retune=()=>{step();if(mode=='write'){clearTimeout(deb);deb=setTimeout(write,250)}};
+$('wn').oninput=$('ze').oninput=retune;$('pos').oninput=crawl;$('tod').oninput=sun;$('again').onclick=write;
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{[$('wn').value,$('ze').value]=b.dataset.t.split(',');retune()});
+const ro=new ResizeObserver(step);ro.observe($('step'));
+write();
+}
+</script>
+<script src="cad.js"></script><script src="solar.js"></script><script src="sun.js"></script><script src="power.js"></script><script src="docs.js"></script></body></html>
+
