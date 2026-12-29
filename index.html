@@ -154,7 +154,7 @@ h1{font-size:clamp(52px,7vw,92px)}h1 i{font-size:.62em;white-space:nowrap}.top p
 <h2>Solar tracker <i>always facing the sun</i></h2>
 <p>A fixed panel only faces the sun for a short part of the day. In this joint project between THM in Germany and CESI in France, we worked on a panel that turns with it on two axes, one servo for each.</p>
 <p>I contributed to the embedded system and to integrating the tracking hardware, and I presented the technical part of our final presentation in June 2026.</p>
-<p class="tools">Arduino, ESP32, INA219, MQTT, Node-RED, SolidWorks, 3D printing, international teamwork</p>
+<p class="tools">Arduino, Arduino IDE, ESP32, INA219, MQTT, Node-RED, SolidWorks, 3D printing, international teamwork</p>
 <div class="nums"><div><div class="a num">100 %</div>direct light, tracking</div><div><div class="a num" id="fix"></div>direct light, lying flat</div></div></div>
 <div class="fig"><div class="frame"><svg class="v" id="so" viewBox="0 0 480 280" role="img" aria-label="Sun moving across the sky, one panel turning with it and one lying flat"></svg></div>
 <div><label for="tod">Time of day <output id="todv"></output></label><input id="tod" type="range" min="6.5" max="17.5" step="0.25" value="9"></div>
@@ -167,10 +167,10 @@ h1{font-size:clamp(52px,7vw,92px)}h1 i{font-size:.62em;white-space:nowrap}.top p
 <div class="cad"><div class="frame"><canvas id="cv" tabindex="0" role="img" aria-label="3D model of the solar tracker or the selected part. Turn it with the mouse, a sideways swipe or the arrow keys."></canvas></div>
 <div><h3>The tracker, part by part</h3>
 <p>SolarNexus was built by a team of eight students, four from THM and four from CESI, as part of our project management course. Pick a part and drag to turn it.</p>
-<div class="btns" id="cadb"><button data-m="all" aria-pressed="true">Whole tracker</button><button data-m="frame" aria-pressed="false">U-clamp</button><button data-m="cradle" aria-pressed="false">Panel holder</button><button data-m="box" aria-pressed="false">Base</button><button data-m="servo" aria-pressed="false">Servo motor</button><button data-m="sun" aria-pressed="false">Solar panel</button><button data-m="ina" aria-pressed="false">INA219 sensor</button><button data-m="plate" aria-pressed="false">Nameplate</button></div>
+<div class="btns" id="cadb"><button data-m="all" aria-pressed="true">Whole tracker</button><button data-m="frame" aria-pressed="false">U-clamp</button><button data-m="cradle" aria-pressed="false">Panel holder</button><button data-m="box" aria-pressed="false">Base</button><button data-m="servo" aria-pressed="false">Servo motor</button><button data-m="sun" aria-pressed="false">Solar panel</button><button data-m="ina" aria-pressed="false">INA219 sensor</button><button data-m="uno" aria-pressed="false">Arduino</button><button data-m="plate" aria-pressed="false">Nameplate</button></div>
 <p id="cadt" role="status"></p>
 <div id="tilt"><label for="rot">Rotate <output id="rov"></output></label><input id="rot" type="range" min="0" max="180" step="1" value="20"><label for="ti">Tilt <output id="tiv"></output></label><input id="ti" type="range" min="-90" max="90" step="1" value="35"></div>
-<p class="cap">Base, U-clamp, panel holder and nameplate are our original SolidWorks models, designed for 3D printing. Servo, solar panel and sensor are drawn as typical examples.</p>
+<p class="cap">Base, U-clamp, panel holder and nameplate are our original SolidWorks models, designed for 3D printing. Servo, solar panel, sensor and Arduino board are drawn as typical examples.</p>
 </div></div><style>
 .res .btns{margin-top:12px}#sp{height:340px}.res .num{font-size:clamp(52px,6vw,80px)}
 .build{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 56px;margin-top:clamp(36px,5vw,64px)}.build h3{font-size:26px;line-height:1.2}
@@ -189,7 +189,8 @@ h1{font-size:clamp(52px,7vw,92px)}h1 i{font-size:.62em;white-space:nowrap}.top p
 <div><h3>How it is built</h3>
 <ol class="flow" style="margin-top:18px" aria-label="Data path"><li>Solar panel</li><li>INA219</li><li>Arduino</li><li>MQTT</li><li>Node-RED</li></ol>
 <dl class="parts">
-<div><dt>Arduino</dt><dd>Reads the sensor and moves the two servos.</dd></div>
+<div><dt>Arduino</dt><dd>The microcontroller of the tracker. It reads the sensor and moves the two servos.</dd></div>
+<div><dt>Arduino IDE</dt><dd>The program we used to write the code and load it onto the Arduino.</dd></div>
 <div><dt>INA219 sensor</dt><dd>Measures the panel's voltage, current and power.</dd></div>
 <div><dt>Two 9 g servos</dt><dd>One for the direction, one for the tilt, 180° each.</dd></div>
 <div><dt>20 Ω load</dt><dd>Gave the most power of the four resistors we compared.</dd></div>
@@ -216,7 +217,7 @@ h1{font-size:clamp(52px,7vw,92px)}h1 i{font-size:.62em;white-space:nowrap}.top p
 <p>The meter here replays five minutes of our own recording. Press its keys to change what it shows.</p>
 <div class="btns"><button id="pplay">Play the recording</button></div></div>
 <div class="fig"><div class="frame mframe"><svg id="meter" viewBox="0 0 560 500" role="img" aria-label="Three-phase power meter"></svg></div>
-<p class="cap">My own drawing of a panel meter, showing measured values. The real device is a DEIF MIC-2 MKII.</p></div></div>
+<p class="cap">Drawing of a panel meter, showing measured values. The real device is a DEIF MIC-2 MKII.</p></div></div>
 <div class="cad res"><div class="frame"><div id="pleg"></div><svg id="pw" role="img" aria-label="Chart of the recorded values over five minutes. Use the time slider to read single values."></svg></div>
 <div><h3>What we measured</h3>
 <div class="btns" id="pb"></div>
