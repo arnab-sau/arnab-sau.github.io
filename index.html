@@ -12,7 +12,7 @@
 @font-face{font-family:"Space Grotesk";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/space-grotesk-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Space Mono";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/space-mono-latin-400-normal.woff2) format("woff2")}
 :root{color-scheme:dark;--k:#0d0d0f;--p:#eceae4;--r:#b3201a;--hot:#ff4034}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;background:var(--k)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:52px;background:var(--k)}
 body{margin:0;background:var(--k);color:var(--p);font:17px/1.55 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
 section,header,footer{--fg:var(--p);--ac:var(--hot);--bg:var(--k);background:var(--bg);color:var(--fg);padding:22px max(16px,5vw,calc(50vw - 620px));position:relative}
 .paper{--bg:var(--p);--fg:var(--k);--ac:var(--r)}.red{--bg:#e6b9b3;--fg:var(--k);--ac:#9c1a15}
@@ -33,7 +33,9 @@ label,.row{display:flex;justify-content:space-between;gap:12px;font-weight:600}s
 
 <style>
 .hero{background:linear-gradient(112deg,transparent 38%,#2b2b2e 52%,#1a1a1c 63%,transparent 72%),var(--k)}
-nav{display:flex;flex-wrap:wrap;gap:0 20px;justify-content:flex-end}@media(max-width:480px){.hero .bar>span{display:none}nav{gap:0 12px;justify-content:space-between;width:100%}}nav a{padding:11px 0;margin:-11px 0;text-decoration:none}nav a:hover{text-decoration:underline}
+.menu{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--k);color:var(--p);border-bottom:2px solid;padding:0 max(16px,5vw,calc(50vw - 620px));font:14px/1.4 "Space Mono",monospace}
+.menu a{display:flex;align-items:center;height:48px;text-decoration:none;border-bottom:4px solid transparent;border-top:4px solid transparent}nav{display:flex;gap:0 24px}.menu a:hover{text-decoration:underline}nav a[aria-current]{border-bottom-color:var(--hot)}
+@media(max-width:560px){.me{display:none!important}nav{width:100%;justify-content:space-between;gap:0 8px}.menu{font-size:13px}}
 .top{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 24px;padding-top:28px}
 h1{font-size:clamp(52px,7vw,92px)}h1 i{font-size:.62em;white-space:nowrap}.top p{margin-top:18px}
 #stage{overflow:visible}#stage.draw{touch-action:none;cursor:crosshair}
@@ -43,8 +45,8 @@ h1{font-size:clamp(52px,7vw,92px)}h1 i{font-size:.62em;white-space:nowrap}.top p
 @media(min-width:640px){.tune{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1000px){.top{grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:center}}
 </style>
-<header class="hero">
-<div class="bar"><span>Arnab Sau</span><nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#docs">Documents</a><a href="#contact">Contact</a></nav></div>
+<div class="menu" id="menu"><a href="#top" class="me">Arnab Sau</a><nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#docs">Documents</a><a href="#contact">Contact</a></nav></div>
+<header class="hero" id="top">
 <div class="top">
 <div><h1>Robotics engineer <i>specialising in</i> control</h1>
 <p>I study control engineering at THM in Friedberg, near Frankfurt. The arm signs my name through a simulated joint controller. Retune it and watch the handwriting change.</p></div>
@@ -262,8 +264,8 @@ h1{font-size:clamp(52px,7vw,92px)}h1 i{font-size:.62em;white-space:nowrap}.top p
 .jobs .a{font-size:clamp(30px,3.6vw,44px)}.jobs ul{padding-left:1.1em;margin-top:14px}.jobs li+li{margin-top:8px}
 .roles{list-style:none;padding:0;display:grid;gap:14px}.roles li{background:var(--r);color:#fff;border:2px solid var(--p);padding:12px 18px;font-size:clamp(26px,3.6vw,44px);width:80%}
 .roles li:nth-child(2){margin-left:10%}.roles li:nth-child(3){margin-left:20%}
-footer dl{display:grid;grid-template-columns:auto 1fr;gap:12px 28px;margin-top:32px;font-size:20px}footer dt{font-weight:600}footer dd{overflow-wrap:anywhere}.bar>span+span{flex:none}
-@media(max-width:600px){footer dl{grid-template-columns:minmax(0,1fr);gap:0}footer dd{margin-bottom:14px}}
+footer dl{display:grid;grid-template-columns:auto 1fr;gap:12px 28px;margin-top:32px;font-size:20px}footer dt{font-weight:600;display:flex;align-items:center;gap:12px}footer dt svg{width:28px;height:28px;flex:none;fill:var(--ac)}footer dd{overflow-wrap:anywhere}.bar>span+span{flex:none}
+@media(max-width:600px){footer dl{grid-template-columns:minmax(0,1fr);gap:0}footer dd{margin:2px 0 18px 40px}}
 </style>
 <section class="red" id="experience"><div class="bar"><span>Experience</span></div><div class="in"><h2>Two internships <i>in robotics, Kolkata</i></h2>
 <div class="jobs">
@@ -322,9 +324,19 @@ button:disabled{opacity:.5;cursor:default}
 {
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* Contact details: fill in the values here */
-const contact={LinkedIn:'https://www.linkedin.com/in/arnab-sau',Email:'arnab.sau.de@gmail.com',Phone:'+49 155 65861394',Location:'Gießen, Germany'};
-for(const k in contact){const t=document.createElement('dt'),d=document.createElement('dd'),v=contact[k];t.textContent=k;
- if(/^https:|@|^\+/.test(v)){const a=document.createElement('a');a.href=/^h/.test(v)?v:/@/.test(v)?'mailto:'+v:'tel:'+v.replace(/ /g,'');a.textContent=v.replace(/^https:\/\/(www\.)?/,'');d.append(a)}else d.textContent=v||'To be added';$('who').append(t,d)}
+/* WhatsApp and Instagram: write only the username, without @. A row stays hidden while its value is empty. */
+const contact={LinkedIn:'https://www.linkedin.com/in/arnab-sau',Email:'arnab.sau.de@gmail.com',Phone:'+49 155 65861394',WhatsApp:'arnab13',Instagram:'',Location:'Gießen, Germany'};
+/* Icons: Font Awesome Free 6.7.2 (CC BY 4.0), [width, path] */
+const icons={"LinkedIn": [448, "M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"], "Email": [512, "M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"], "Phone": [512, "M164.9 24.6c-7.7-18.6-28-28.5-47.4-23.2l-88 24C12.1 30.2 0 46 0 64C0 311.4 200.6 512 448 512c18 0 33.8-12.1 38.6-29.5l24-88c5.3-19.4-4.6-39.7-23.2-47.4l-96-40c-16.3-6.8-35.2-2.1-46.3 11.6L304.7 368C234.3 334.7 177.3 277.7 144 207.3L193.3 167c13.7-11.2 18.4-30 11.6-46.3l-40-96z"], "WhatsApp": [448, "M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"], "Instagram": [448, "M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"], "Location": [384, "M215.7 499.2C267 435 384 279.4 384 192C384 86 298 0 192 0S0 86 0 192c0 87.4 117 243 168.3 307.2c12.3 15.3 35.1 15.3 47.4 0zM192 128a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"]};
+const site={LinkedIn:v=>[v,v.replace(/^https:\/\/(www\.)?/,'')],Email:v=>['mailto:'+v,v],Phone:v=>['tel:'+v.replace(/ /g,''),v],WhatsApp:v=>['https://wa.me/'+v,'@'+v],Instagram:v=>['https://www.instagram.com/'+v+'/','@'+v]};
+for(const k in contact){const v=contact[k];if(!v)continue;const t=document.createElement('dt'),d=document.createElement('dd'),[w,p]=icons[k];
+ t.innerHTML=`<svg viewBox="${(w-512)/2} 0 512 512" aria-hidden="true"><path d="${p}"/></svg>`;t.append(k);
+ if(site[k]){const a=document.createElement('a');[a.href,a.textContent]=site[k](v);d.append(a)}else d.textContent=v;$('who').append(t,d)}
+
+/* Top bar: mark the section in view */
+{const L=[...document.querySelectorAll('#menu nav a')],T=[...document.querySelectorAll('header,main>section,footer')],G={projects:'projects',crawler:'projects',solar:'projects',power:'projects',gesture:'projects',experience:'experience',docs:'docs',contact:'contact'};let wait=0;
+ const mark=()=>{wait=0;const e=document.documentElement,end=e.scrollTop+innerHeight>=e.scrollHeight-4,c=end?T.at(-1):T.findLast(t=>t.getBoundingClientRect().top<=innerHeight*.35)||T[0];for(const a of L)a.hash=='#'+G[c.id]?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')};
+ const ask=()=>{if(!wait)wait=requestAnimationFrame(mark)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);mark()}
 
 /* ---- robot arm ---- */
 const NS='http://www.w3.org/2000/svg',S=1.75,OX=50,OY=190,B=[760,548],L=440,W=[34,-60];
