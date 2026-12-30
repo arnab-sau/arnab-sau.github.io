@@ -29,7 +29,8 @@ button:hover,button[aria-pressed=true]{background:var(--fg);color:var(--bg);bord
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ac);cursor:pointer}
 label,.row{display:flex;justify-content:space-between;gap:12px;font-weight:600}svg{display:block;width:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><link rel="canonical" href="https://arnab-sau.github.io/"><script>try{const m=localStorage.getItem('mode');if(m=='light'||m=='dark')document.documentElement.classList.add(m)}catch(e){}</script>
+</head><body>
 
 <style>
 .hero{background:linear-gradient(112deg,transparent 38%,#2b2b2e 52%,#1a1a1c 63%,transparent 72%),var(--k)}
@@ -45,7 +46,7 @@ h1{font-size:clamp(52px,7vw,92px)}h1 i{font-size:.62em;white-space:nowrap}.top p
 @media(min-width:640px){.tune{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1000px){.top{grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:center}}
 </style>
-<div class="menu" id="menu"><a href="#top" class="me">Arnab Sau</a><nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#docs">Documents</a><a href="#contact">Contact</a></nav></div>
+<div class="menu" id="menu"><a href="#top" class="me">Arnab Sau</a><div class="end2"><nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#docs">Documents</a><a href="#contact">Contact</a></nav><div class="mode" role="group" aria-label="Colours"><button type="button" data-mode="light" aria-pressed="false" aria-label="Light mode" title="Light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button><button type="button" data-mode="dark" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 14.500A8.500 8.500 0 0 1 9.500 3.500a8.500 8.500 0 1 0 11 11z"/></svg></button></div></div></div>
 <header class="hero" id="top">
 <div class="top">
 <div><h1>Robotics engineer <i>specialising in</i> control</h1>
@@ -427,6 +428,35 @@ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{[$('wn').value,$
 const ro=new ResizeObserver(step);ro.observe($('step'));
 write();
 }
+</script>
+<style>
+.menu .end2{display:flex;align-items:center;gap:20px}.mode{display:flex}
+.mode button{display:grid;place-items:center;width:44px;height:48px;min-height:0;padding:0;border:0;border-top:4px solid transparent;border-bottom:4px solid transparent}
+.mode svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mode button:hover{background:none;color:inherit}.mode button:hover svg{fill:currentColor}
+.mode button[aria-pressed=true]{background:none;color:inherit;border-bottom-color:var(--mark,var(--hot))}.mode button[aria-pressed=true] svg{fill:currentColor}
+@media(max-width:560px){.menu .end2{width:100%;gap:6px;justify-content:space-between}.menu nav{gap:0 8px;width:auto;flex:1}.menu{font-size:12px}.mode button{width:30px}}
+@media(max-width:374px){.menu{font-size:11px;letter-spacing:-.4px}.menu nav{gap:0 4px}.mode button{width:26px}}
+/* Sun: every section light */
+html.light{color-scheme:light;--mark:var(--r);background:#f8f7f3}.light body{background:#f8f7f3;color:var(--k)}
+.light :is(section,header,footer):not(.paper,.red){--fg:var(--k);--bg:#f8f7f3;--ac:var(--r)}
+.light .menu{background:#f8f7f3;color:var(--k)}.light nav a[aria-current]{border-bottom-color:var(--r)}
+.light .hero{background:linear-gradient(112deg,transparent 38%,#e6e3db 52%,#efede7 63%,transparent 72%),#f8f7f3}
+.light #stage [fill="#eceae4"]{fill:#3b3c41}.light #stage [fill="#bdbab3"]{fill:#232428}.light #stage [fill="#0d0d0f"]{fill:#8b8c91}
+.light #stage :is(#l2,#pen)>circle[fill="#eceae4"],.light #stage>circle[fill="#eceae4"]{fill:#eceae4}
+.light #guide{stroke:#d3cfc6}.light #ret{stroke:var(--k)}.light .frame{color-scheme:dark}
+.light .roles li{border-color:var(--k)}
+/* Moon: every section dark */
+.dark .paper{--bg:#1a1a1d;--fg:var(--p);--ac:var(--hot)}.dark .red{--bg:#232327;--fg:var(--p);--ac:#eeb9b2}
+.dark #projects .list a:hover{background:#000;box-shadow:-100vw 0 #000,100vw 0 #000}
+.dark .frame{border-color:#5a5a60}.dark #docs{color-scheme:dark}.dark .doc{border-bottom-color:#ffffff33}.dark .doc small.on{color:var(--hot)}
+.dark #docs :is(input:not([type=checkbox]),textarea),.dark #rp,.dark #gtext{background:#0d0d0f;color:var(--p);border-color:#8d8b86}
+.dark .build img{border-color:#5a5a60}
+</style>
+<script>
+/* Sun and moon: a second click on the active one brings back the original colours */
+{const root=document.documentElement,B=[...document.querySelectorAll('[data-mode]')],show=()=>B.forEach(b=>b.setAttribute('aria-pressed',root.classList.contains(b.dataset.mode)));
+for(const b of B)b.onclick=()=>{const m=b.dataset.mode,on=!root.classList.contains(m);root.classList.remove('light','dark');if(on)root.classList.add(m);try{on?localStorage.setItem('mode',m):localStorage.removeItem('mode')}catch(e){}show()};show()}
 </script>
 <script src="cad.js"></script><script src="solar.js"></script><script src="sun.js"></script><script src="power.js"></script><script src="docs.js"></script><script data-goatcounter="https://arnab-sau.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></body></html>
 
