@@ -38,7 +38,7 @@ label,.row{display:flex;justify-content:space-between;gap:12px;font-weight:600}s
 .menu a{display:flex;align-items:center;height:48px;text-decoration:none;border-bottom:4px solid transparent;border-top:4px solid transparent}nav{display:flex;gap:0 24px}.menu a:hover{text-decoration:underline}nav a[aria-current]{border-bottom-color:var(--hot)}
 @media(max-width:560px){.me{display:none!important}nav{width:100%;justify-content:space-between;gap:0 8px}.menu{font-size:13px}}
 .top{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 24px;padding-top:28px}
-h1{font-size:clamp(46px,9vw,80px)}h1 i{font-size:.56em;margin-top:.25em}@media(min-width:1000px){h1{font-size:clamp(50px,5.1vw,71px)}}.top p{margin-top:18px}
+h1{font-size:clamp(46px,9vw,80px)}h1 i{font-size:.8em}.top .fields{font-size:20px;font-weight:600;line-height:1.4;margin-top:22px}.top .fields+p{margin-top:8px}@media(min-width:1000px){h1{font-size:clamp(50px,5.1vw,71px)}}.top p{margin-top:18px}
 #stage{overflow:visible}#stage.draw{touch-action:none;cursor:crosshair}
 .tune{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 36px;align-items:end;margin-top:16px}
 .btns{display:flex;flex-wrap:wrap;gap:10px}.wide{grid-column:1/-1}#step{height:100px}
@@ -49,8 +49,8 @@ h1{font-size:clamp(46px,9vw,80px)}h1 i{font-size:.56em;margin-top:.25em}@media(m
 <div class="menu" id="menu"><a href="#top" class="me">Arnab Sau</a><div class="end2"><nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#docs">Documents</a><a href="#contact">Contact</a></nav><div class="mode" role="group" aria-label="Colours"><button type="button" data-mode="light" aria-pressed="false" aria-label="Light mode" title="Light mode"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg></button><button type="button" data-mode="dark" aria-pressed="true" aria-label="Dark mode" title="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.500 14.500A8.500 8.500 0 0 1 9.500 3.500a8.500 8.500 0 1 0 11 11z"/></svg></button></div></div></div>
 <header class="hero" id="top">
 <div class="top">
-<div><h1>Robotics &amp; mechatronics engineer <i>control, embedded systems and automation</i></h1>
-<p>I study control engineering at THM in Friedberg, near Frankfurt. The arm signs my name through a simulated joint controller. Retune it and watch the handwriting change.</p></div>
+<div><h1>Robotics &amp; mechatronics <i>engineer</i></h1>
+<p class="fields">Control, embedded systems, automation</p><p>Master's student in control engineering at THM in Friedberg, near Frankfurt.</p></div>
 <svg id="stage" viewBox="0 0 1110 640" role="img" aria-label="Two-link robot arm writing the name Arnab with a pen">
 <rect x="20" y="604" width="1070" height="3" fill="#eceae4"/>
 <g id="guide" fill="none" stroke="#3a3a3e" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"></g>
@@ -63,6 +63,7 @@ h1{font-size:clamp(46px,9vw,80px)}h1 i{font-size:.56em;margin-top:.25em}@media(m
 <g id="ret" fill="none" stroke="#eceae4" stroke-width="2"><circle r="44"/><path stroke="#ff4034" stroke-width="3" d="M-62 0H-30M30 0H62M0-62V-30M0 30V62"/></g>
 </svg></div>
 <div class="tune">
+<p class="wide">The arm signs my name through a simulated joint controller. Retune it and watch the handwriting change.</p>
 <div><label for="wn">Natural frequency <output id="wnv"></output></label><input id="wn" type="range" min="5" max="60" step="1" value="45"></div>
 <div><label for="ze">Damping ratio <output id="zev"></output></label><input id="ze" type="range" min="0.05" max="1.5" step="0.05" value="0.9"></div>
 <div><div class="row"><span>Step response</span><span id="os"></span></div><svg id="step" role="img" aria-label="Step response of one joint at the current tuning"></svg></div>
